@@ -81,7 +81,7 @@ def i_max_min():
     #Variables importantes
     edos = []
     total_paigs = 0
-    for pasada in range (1, filas - 1):
+    for _ in range (1, filas - 1):
         for valor in range (1, filas - 1):
             if datos[valor][8] > datos[valor+1][8]:
                 datos[valor], datos[valor+1] = datos[valor+1], datos[valor]
@@ -99,7 +99,7 @@ def i_max_min():
             total_paigs += 1
 
     longi_edos = len(edos)
-    for pasada in range (longi_edos - 1):
+    for _ in range (longi_edos - 1):
         for valor in range (longi_edos - 1):
             if edos[valor][1] < edos[valor + 1][1]:
                 edos[valor], edos[valor+1] = edos[valor+1], edos[valor]
@@ -121,7 +121,7 @@ filas = 0
 
 
 #Apertura de archivo .csv
-with open("PAIG_ENE_2026.csv"
+with open("/home/julio_cubes/Documentos/investigacionAnalisisDatos/paigEne2026/PAIG_ENE_2026.csv"
           , mode ='r', encoding="utf-8", newline='') as documento:
 
     #Creacion de un lector
@@ -136,3 +136,6 @@ with open("PAIG_ENE_2026.csv"
 i_metadatos()
 i_analisis_columnas()
 i_max_min()
+
+for i in datos:
+    print(i, sep = '\n\n', end = '\n\n')
