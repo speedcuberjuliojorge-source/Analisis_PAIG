@@ -15,42 +15,94 @@ def i_metadatos():
     for iterator  in range (1, len(datos)):
         print(f"{datos[iterator][0]}", end = ', ')
 
+    print("----------------------------------------------------")
+
+
 #Funcion i_analisis_columnas
 def i_analisis_columnas():
     """Analisa las columnas de las tablas"""
     #Variables internas importantes
-    i_columna = 3
-    datos_diferentes = 0
-    datos_dif_arr = []
-
-    #Hace el recorrido de todos los valores posibles en datos[][]
-    for iterator in range (1, len(datos)):
-        #Si es el primer valor, lo agrega de inmediato
-        if  datos_diferentes == 0:
-            datos_dif_arr.append(datos[iterator][i_columna])
-            datos_diferentes += 1
-            agregar_dato = False
-        #Si no es el primer valor entra al else
-        else:
-            #Recorre los datos diferentes ya guardados y determina si el dato es
-            #nuevo o repetido
-            for x in datos_dif_arr:
-                if x != datos[iterator][i_columna]:
-                    agregar_dato = True
+    i_columna = 0
+    while i_columna < len(datos[0]):
+        datos_diferentes = 0
+        datos_dif_arr = []
+        total_datos = 0
+        #Hace el recorrido de todos los valores posibles en datos[][]
+        for iterator in range (1, len(datos)):
+            #Si es el primer valor, lo agrega de inmediato
+            if  datos_diferentes == 0:
+                #Agrega una lista de 2d[Dato][repeticiones]
+                datos_dif_arr.append([datos[iterator][i_columna], 1])
+                datos_diferentes += 1
+                total_datos += 1
+                agregar_dato = False
+            #Si no es el primer valor entra al else
+            else:
+                #Recorre los datos diferentes ya guardados y determina si el dato es
+                #nuevo o repetido
+                for x in datos_dif_arr:
+                    if x[0] != datos[iterator][i_columna]:
+                        agregar_dato = True
+                    else:
+                        agregar_dato = False
+                        break
+                #Si es nuevo dato, lo agrega a datos_dif_arr con repeticion = 1
+                if agregar_dato:
+                    datos_diferentes += 1
+                    datos_dif_arr.append([datos[iterator][i_columna], 1])
+                    total_datos += 1
+                #Si el dato es repetido
                 else:
-                    agregar_dato = False
-                    break
-        #Si es nuevo dato, lo agrega a datos_dif_arr
-        if agregar_dato:
-            datos_diferentes += 1
-            datos_dif_arr.append(datos[iterator][i_columna])
+                    for x in datos_dif_arr:
+                        #Le agrega una repeticion mas
+                        if datos[iterator][i_columna] == x[0]:
+                            x[1] += 1
+                            total_datos += 1
+                            break
+        print("\n")
 
-    
 
-    #Imprime cuantos datos diferentes hay
-    print(f"Hay {datos_diferentes} datos diferentes:")
-    for iterator in datos_dif_arr:
-        print(iterator)
+        #Imprime cuantos datos diferentes hay
+        print(f"{datos[0][i_columna]}")
+        print(f"Hay {total_datos} datos en total")
+        print(f"Hay {datos_diferentes} datos diferentes:")
+        for iterator in datos_dif_arr:
+            print(f"{iterator[0]} -> {iterator[1]} -> {round(((iterator[1])*(100))/total_datos, 2)}%")
+        i_columna += 1
+    print("----------------------------------------------------")
+
+#Funcion i_max_min
+def i_max_min():
+    """ Imprime los estados con mas y menos PAIGS"""
+    #Variables importantes
+    edos = []
+    total_paigs = 0
+    for pasada in range (1, filas - 1):
+        for valor in range (1, filas - 1):
+            if datos[valor][8] > datos[valor+1][8]:
+                datos[valor], datos[valor+1] = datos[valor+1], datos[valor]
+
+    indice_edos = 0
+    edos.append([datos[1][8], 1])
+    total_paigs += 1
+    for iterator in range (2, filas):
+        if not datos[iterator][8] == datos[iterator-1][8]:
+            edos.append([datos[iterator][8], 1])
+            total_paigs += 1
+            indice_edos += 1
+        else:
+            edos[indice_edos][1] = edos[indice_edos][1] + 1
+            total_paigs += 1
+
+    longi_edos = len(edos)
+    for pasada in range (longi_edos - 1):
+        for valor in range (longi_edos - 1):
+            if edos[valor][1] < edos[valor + 1][1]:
+                edos[valor], edos[valor+1] = edos[valor+1], edos[valor]
+
+    for iterator in edos:
+        print(f"{iterator[0]} -> {iterator[1]} -> {round(((iterator[1])*(100))/(total_paigs), 2)}")
+    print("----------------------------------------------------")
 
 
 ### MAIN ###
@@ -72,4 +124,6 @@ with open("PAIG_ENE_2026.csv"
         filas+=1
 
 #realiza los analisis
+i_metadatos()
 i_analisis_columnas()
+i_max_min()
