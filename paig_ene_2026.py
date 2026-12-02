@@ -7,11 +7,11 @@ import csv
 def i_metadatos():
     """Funcion ImrimeDatos"""
 
-    print(f"LA TABLA CONTIENE {len(datos[0])} DATOS:")
+    print(f"LA TABLA CONTIENE {len(datos[0])} DATOS:\n")
     for iterator in (datos[0]):
         print(f"{iterator}", end = ', ')
 
-    print(f"\n\nLA TABLA CONTIENE {filas} PAIGS")
+    print(f"\n\nLA TABLA CONTIENE {filas} PAIGS\n")
     for iterator  in range (1, len(datos)):
         print(f"{datos[iterator][0]}", end = ', ')
 
@@ -22,6 +22,7 @@ def i_metadatos():
 def i_analisis_columnas():
     """Analisa las columnas de las tablas"""
     #Variables internas importantes
+    print("ANALISIS POR ENCABEZADOS")
     i_columna = 0
     while i_columna < len(datos[0]):
         datos_diferentes = 0
@@ -65,11 +66,14 @@ def i_analisis_columnas():
         #Imprime cuantos datos diferentes hay
         print(f"{datos[0][i_columna]}")
         print(f"Hay {total_datos} datos en total")
-        print(f"Hay {datos_diferentes} datos diferentes:")
+        print(f"Hay {datos_diferentes} datos diferentes:\n")
         for iterator in datos_dif_arr:
-            print(f"{iterator[0]} -> {iterator[1]} -> {round(((iterator[1])*(100))/total_datos, 2)}%")
+            print(f"{iterator[0]} -> {iterator[1]} -> "
+                  f"{round(((iterator[1])*(100))/total_datos, 2)}%")
         i_columna += 1
     print("----------------------------------------------------")
+
+
 
 #Funcion i_max_min
 def i_max_min():
@@ -100,8 +104,13 @@ def i_max_min():
             if edos[valor][1] < edos[valor + 1][1]:
                 edos[valor], edos[valor+1] = edos[valor+1], edos[valor]
 
+    print("MUNICIPIOS CON MAS PAIGS\n")
     for iterator in edos:
         print(f"{iterator[0]} -> {iterator[1]} -> {round(((iterator[1])*(100))/(total_paigs), 2)}")
+    print(f"\nEntre los 3 estados mas grandes(Oaxaca, Chiapas y Veracruz"
+           f"hay un total de: {edos[4][1] + edos [5][1] + edos[6][1]} PAIGS)"
+           f"equivalente a un "
+           f"{round(((edos[4][1] + edos [5][1] + edos[6][1])*100)/total_paigs, 2)}%")
     print("----------------------------------------------------")
 
 
