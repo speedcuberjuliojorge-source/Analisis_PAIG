@@ -3,28 +3,39 @@
 #Imports necesarios
 import csv
 
-#Funcion i_datos
+#Funcion i_metadatos
 def i_metadatos():
     """Funcion ImrimeDatos"""
-
+    #Imprime los encabezados del .csv
     print(f"LA TABLA CONTIENE {len(datos[0])} DATOS:\n")
     for iterator in (datos[0]):
         print(f"{iterator}", end = ', ')
 
-    print(f"\n\nLA TABLA CONTIENE {filas} PAIGS\n")
-    for iterator  in range (1, len(datos)):
-        print(f"{datos[iterator][0]}", end = ', ')
+    #Imprime los datos mas relevantes de los PIAGS
+    print(f"\n\nLA TABLA CONTIENE {filas-1} PAIGS\n")
+    print(f"{"Punto de acceso a Internet gratuito":<25}"
+          f"{"Numero electronico de servicio":>35}"
+          f"{"Latitud":>18}"
+          f"{"Longitud":>18}")
 
-    print("----------------------------------------------------")
+    for iterator  in range (1, len(datos)):
+        print(f"\t{datos[iterator][0]:<35}\t{datos[iterator][1]:<24}"
+              f"\t{datos[iterator][16]:<15}\t{datos[iterator][17]}", end = '\n')
+
+    print("--------------------------------------------------------------------")
 
 
 #Funcion i_analisis_columnas
 def i_analisis_columnas():
     """Analisa las columnas de las tablas"""
-    #Variables internas importantes
     print("ANALISIS POR ENCABEZADOS")
-    i_columna = 0
-    while i_columna < len(datos[0]):
+
+    #Variables internas importantes
+    i_columna = 3
+
+    #Entra al while que va a recorrer todas las columnas
+    while i_columna < len(datos[i_columna]):
+        #Variables importantes
         datos_diferentes = 0
         datos_dif_arr = []
         total_datos = 0
@@ -62,14 +73,24 @@ def i_analisis_columnas():
                             break
         print("\n")
 
-
-        #Imprime cuantos datos diferentes hay
-        print(f"{datos[0][i_columna]}")
+        #Imprime el encabezado del dato
+        print(f"{datos[0][i_columna].upper()}")
+        #Imprime cuantos datos tiene el encabezado
         print(f"Hay {total_datos} datos en total")
-        print(f"Hay {datos_diferentes} datos diferentes:\n")
+        #Imprime cuantos datos diferentes tiene el encabezado
+        print(f"Hay {datos_diferentes} datos diferentes:")
+        #Imprime: el dato, sus repeticiones y su porcentaje
         for iterator in datos_dif_arr:
-            print(f"{iterator[0]} -> {iterator[1]} -> "
-                  f"{round(((iterator[1])*(100))/total_datos, 2)}%")
+            if iterator[1] != 1:
+                print(f"{iterator[0]} -> {iterator[1]} -> "
+                    f"{round(((iterator[1])*(100))/total_datos, 2)}%")
+        #Valores que solo aparecen una vez
+        print(f"Datos  que solo aparecen una vez {round(100/total_datos, 2)}%:", end = ' ')
+        for iterator in datos_dif_arr:
+            if iterator[1] == 1:
+                print(f"{iterator[0]}", end = ', ')
+        print()
+
         i_columna += 1
     print("----------------------------------------------------")
 
@@ -127,7 +148,7 @@ with open("/home/julio_cubes/Documentos/investigacionAnalisisDatos/paigEne2026/P
     #Creacion de un lector
     lector = csv.reader(documento, delimiter= ',')
 
-    #Guardar datos
+    #Guardar datos en datos[] en frorma de lista de listas
     for i in lector:
         datos.append(i)
         filas+=1
@@ -136,6 +157,3 @@ with open("/home/julio_cubes/Documentos/investigacionAnalisisDatos/paigEne2026/P
 i_metadatos()
 i_analisis_columnas()
 i_max_min()
-
-for i in datos:
-    print(i, sep = '\n\n', end = '\n\n')
