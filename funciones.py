@@ -195,26 +195,101 @@ def tecnologia_x_provedor(datos_arr, filas):
 
     print("----------------------------------------------------")
 
-
+#Funcion geo_y_concentracion()
 def geo_y_concentracion(datos_arr, filas):
     """Responde preguntas sobre geograafia y la concentracion territorial"""
     new_dato = datos_arr.copy()
 
+    #Se ordenan las filas en funcion de su columna 16
     ordenar_float(new_dato, columna=16, inicio=1, fin = filas - 1)
 
+    #Se imprimen resultados
     print(f"El punto que esta mas al norte es: {new_dato[1][0]}"
-          f" Coordenadas: ({new_dato[1][16]}, {new_dato[1][17]})")
+          f" Coordenadas: ({new_dato[1][16]}, {new_dato[1][17]})\t{new_dato[1][8]}")
     print(f"El punto que esta mas al sur es: {new_dato[filas - 1][0]}"
-          f" Coordenadas: ({new_dato[filas - 1][16]}, {new_dato[filas - 1][17]})")
+          f" Coordenadas: ({new_dato[filas - 1][16]}, {new_dato[filas - 1][17]})"
+          f"\t{new_dato[filas - 1][8]}")
 
+    #Se ordenan las filas en funcion de su columna 16
     ordenar_float(new_dato, columna=17, inicio=1, fin = filas - 1)
 
+    #Se imprimen resultados
     print(f"El punto que esta mas al este es: {new_dato[1][0]}"
-          f" Coordenadas: ({new_dato[1][16]}, {new_dato[1][17]})")
+          f" Coordenadas: ({new_dato[1][16]}, {new_dato[1][17]})\t{new_dato[1][8]}")
     print(f"El punto que esta mas al oeste es: {new_dato[filas - 1][0]}"
-          f" Coordenadas: ({new_dato[filas - 1][16]}, {new_dato[filas - 1][17]})")
+          f" Coordenadas: ({new_dato[filas - 1][16]}, {new_dato[filas - 1][17]})"
+          f"\t{new_dato[filas - 1][8]}")
 
     print("----------------------------------------------------")
+
+
+#Funcione ubicaciones_fisicas()
+def ubicaciones_fisicas(datos_arr, filas):
+    """Existen ubicaciones físicas repetidas"""
+    #Variables importantes
+    col_latitud = 16
+    col_longitud = 17
+    new_datos = datos_arr.copy()
+
+    print("Existen ubicaciones fisicas repetidas?")
+
+    #Se ordenan las filas en funcion de su latitud
+    ordenar_float(new_datos, columna=col_latitud, inicio=1, fin = len(new_datos) - 1)
+
+    #Los datos repetidos se inician en 1
+    datos_rep = 1
+    #Se recorre new_datos
+    for it in range (1, filas - 1):
+        #Si la longitud y altitud de la columna actual es igual a las de la columna siguiente, 
+        #aumentar la cantidad de numeros repetidos  
+        if (new_datos[it][col_latitud] == new_datos[it + 1][col_latitud]
+            and new_datos[it][col_longitud] == new_datos[it + 1][col_longitud]):
+            datos_rep += 1
+
+        #Si ya no se repiten mas las coordenadas, se imprime cuantas veces se repititeron
+        elif not(new_datos[it][col_latitud] == new_datos[it + 1][col_latitud]
+            and new_datos[it][col_longitud] == new_datos[it + 1][col_longitud]) and datos_rep > 1:
+            print(f"Las coordenadas ({new_datos[it][col_latitud]},"
+                  f"{new_datos[it][col_longitud]}) se repiten {datos_rep} veces")
+            datos_rep = 1
+
+    print("----------------------------------------------------")
+
+#Funcion puntos_multi_esn()
+def puntos_multi_esn(datos_arr, filas):
+    """Existen identificadores de puntos con mas de un ESN(Numero de serie electronico)"""
+    #Variables importantes
+    col_idpunto = 2
+    col_esn = 1
+    mismo_punto = False
+
+    print("Existen identificadores de puntos con mas de un ESN(Numero de serie electronico)?")
+    new_datos = datos_arr.copy()
+
+    #Se ordena new_datos en funcion de sus id_puntos
+    ordenar(new_datos,columna=col_idpunto, inicio=1, fin=len(new_datos) - 1)
+
+    #Se recorre new_datos
+    for iterator in range(1, filas - 1):
+        #Si el dato actaul es el mismo que el anterior o el siguiente
+        if ((new_datos[iterator][col_idpunto] == new_datos[iterator + 1][col_idpunto]) or
+        (new_datos[iterator][col_idpunto] == new_datos[iterator - 1][col_idpunto])):
+            #Y mientras que mismo_punto sea falso
+            if mismo_punto is False:
+                #Se imprimen los encabezados e info sobre el id_punto
+                print()
+                print(f"Identificador del punto: {new_datos[iterator][col_idpunto]}")
+            #Se imprimen los ESN y mismo_punto se vuelve True
+            print(f"\tESN: {new_datos[iterator][col_esn]}")
+            mismo_punto = True
+        #Si el dato actual NO es el mismo que el anterior o el siguiente
+        #mismo_punto se convierte a False
+        else:
+            mismo_punto = False
+    print("----------------------------------------------------")
+
+
+
 
 #Funcion burbujazo
 def ordenar(datos_arr, columna = 0, inicio = 0, fin = 0):
