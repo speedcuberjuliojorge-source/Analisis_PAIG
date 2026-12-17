@@ -1,4 +1,5 @@
 """Modulo de funciones"""
+import funciones_aux as f_aux
 
 #Funcion paigs
 def paigs(datos_arr, filas):
@@ -30,70 +31,37 @@ def analisis_columnas(datos_arr):
 
     #Variables internas importantes
     i_columna = 3
+    aux = []
 
     #Entra al while que va a recorrer todas las columnas
     while i_columna < len(new_datos[i_columna]):
         #Variables importantes
-        datos_diferentes = 0
-        datos_dif_arr = []
-        total_datos = 0
-        #Hace el recorrido de todos los valores posibles en datos[][]
-        for iterator in range (1, len(new_datos)):
-            #Si es el primer valor, lo agrega de inmediato
-            if  datos_diferentes == 0:
-                #Agrega una lista de 2d[Dato][repeticiones]
-                datos_dif_arr.append([new_datos[iterator][i_columna], 1])
-                datos_diferentes += 1
-                total_datos += 1
-                agregar_dato = False
-            #Si no es el primer valor entra al else
-            else:
-                #Recorre los datos diferentes ya guardados y determina si el dato es
-                #nuevo o repetido
-                for x in datos_dif_arr:
-                    if x[0] != new_datos[iterator][i_columna]:
-                        agregar_dato = True
-                    else:
-                        agregar_dato = False
-                        break
-                #Si es nuevo dato, lo agrega a datos_dif_arr con repeticion = 1
-                if agregar_dato:
-                    datos_diferentes += 1
-                    datos_dif_arr.append([new_datos[iterator][i_columna], 1])
-                    total_datos += 1
-                #Si el dato es repetido
-                else:
-                    for x in datos_dif_arr:
-                        #Le agrega una repeticion mas
-                        if new_datos[iterator][i_columna] == x[0]:
-                            x[1] += 1
-                            total_datos += 1
-                            break
+        aux = f_aux.datos_nuevos(new_datos=new_datos, i_columna=i_columna)
         print("\n")
 
         #Imprime el encabezado del dato
         print(f"---{new_datos[0][i_columna].upper()}---")
         #Imprime cuantos datos tiene el encabezado
-        print(f"Hay {total_datos} datos en total")
+        print(f"Hay {aux[2]} datos en total")
         #Imprime cuantos datos diferentes tiene el encabezado
-        print(f"Hay {datos_diferentes} datos diferentes:")
+        print(f"Hay {aux[0]} datos diferentes:")
         #Imprime: el dato, sus repeticiones y su porcentaje
-        ordenar(datos_dif_arr,columna=1, fin = len(datos_dif_arr) - 1)
+        f_aux.ordenar(aux[1],columna=1, fin = aux[0] - 1)
         print()
-        for iterator in datos_dif_arr:
+        for iterator in aux[1]:
             if iterator[1] != 1 :
                 if iterator[1] != 2:
                     print(f"{iterator[0]} -> {iterator[1]} -> "
-                        f"{round(((iterator[1])*(100))/total_datos, 2)}%")
+                        f"{round(((iterator[1])*(100))/aux[2], 2)}%")
         #Valores que solo aparecen una/dos veces
-        print(f"\nDatos  que  aparecen dos veces {round((2 * 100)/total_datos, 2)}%:", end = ' ')
-        for iterator in datos_dif_arr:
+        print(f"\nDatos  que  aparecen dos veces {round((2 * 100)/aux[2], 2)}%:", end = ' ')
+        for iterator in aux[1]:
             if iterator[1] == 2:
                 print(f"{iterator[0]}", end = ', ')
         print()
 
-        print(f"Datos  que solo aparecen una vez {round(100/total_datos, 2)}%:", end = ' ')
-        for iterator in datos_dif_arr:
+        print(f"Datos  que solo aparecen una vez {round(100/aux[2], 2)}%:", end = ' ')
+        for iterator in aux[1]:
             if iterator[1] == 1:
                 print(f"{iterator[0]}", end = ', ')
         print()
@@ -106,47 +74,35 @@ def max_min(datos_arr, filas):
     """ Imprime los estados con mas y menos PAIGS"""
     #Variables importantes
     new_datos = datos_arr.copy()
-    edos = []
-    total_paigs = 0
-    ordenar(new_datos, columna = 8, inicio = 1, fin = filas - 1)
+    f_aux.ordenar(new_datos, columna = 8, inicio = 1, fin = filas - 1)
 
-    indice_edos = 0
-    edos.append([new_datos[1][8], 1])
-    total_paigs += 1
-    for iterator in range (2, filas):
-        if not new_datos[iterator][8] == new_datos[iterator-1][8]:
-            edos.append([new_datos[iterator][8], 1])
-            total_paigs += 1
-            indice_edos += 1
-        else:
-            edos[indice_edos][1] = edos[indice_edos][1] + 1
-            total_paigs += 1
+    aux = f_aux.datos_nuevos(new_datos=new_datos, i_columna= 8)
 
-    ordenar(edos, columna = 1, inicio = 0, fin = len(edos) - 1)
+    f_aux.ordenar(aux[1], columna = 1, inicio = 0, fin = len(aux[1]) - 1)
 
     print("MUNICIPIOS CON MAS PAIGS\n")
-    for iterator in edos:
+    for iterator in aux[1]:
         if iterator[1] != 1 :
             if iterator[1] != 2:
                 print(f"{iterator[0]} -> {iterator[1]} -> "
-                      f"{round(((iterator[1])*(100))/(total_paigs), 2)}%")
+                      f"{round(((iterator[1])*(100))/(aux[2]), 2)}%")
 
 #Valores que solo aparecen una/dos veces
-    print(f"\nDatos  que  aparecen dos veces {round((2 * 100)/total_paigs, 2)}%:", end = ' ')
-    for iterator in edos:
+    print(f"\nDatos  que  aparecen dos veces {round((2 * 100)/aux[2], 2)}%:", end = ' ')
+    for iterator in aux[1]:
         if iterator[1] == 2:
             print(f"{iterator[0]}", end = ', ')
     print()
 
-    print(f"Datos  que solo aparecen una vez {round(100/total_paigs, 2)}%:", end = ' ')
-    for iterator in edos:
+    print(f"Datos  que solo aparecen una vez {round(100/aux[2], 2)}%:", end = ' ')
+    for iterator in aux[1]:
         if iterator[1] == 1:
             print(f"{iterator[0]}", end = ', ')
     print()
     print(f"\nEntre los 3 estados mas grandes con PAIGs(Oaxaca, Chiapas y Veracruz"
-           f" hay un total de: {edos[4][1] + edos [5][1] + edos[6][1]} PAIGS)"
-           f"equivalente a un "
-           f"{round(((edos[4][1] + edos [5][1] + edos[6][1])*100)/total_paigs, 2)}%")
+               f" hay un total de: {aux[1][4][1] + aux[1][5][1] + aux[1][6][1]} PAIGS)"
+               f"equivalente a un "
+               f"{round(((aux[1][4][1] + aux[1] [5][1] + aux[1][6][1])*100)/aux[2], 2)}%")
     print("----------------------------------------------------")
 
 #Funcion tecnologia_x_provedor
@@ -201,7 +157,7 @@ def geo_y_concentracion(datos_arr, filas):
     new_dato = datos_arr.copy()
 
     #Se ordenan las filas en funcion de su columna 16
-    ordenar_float(new_dato, columna=16, inicio=1, fin = filas - 1)
+    f_aux.ordenar_float(new_dato, columna=16, inicio=1, fin = filas - 1)
 
     #Se imprimen resultados
     print(f"El punto que esta mas al norte es: {new_dato[1][0]}"
@@ -211,7 +167,7 @@ def geo_y_concentracion(datos_arr, filas):
           f"\t{new_dato[filas - 1][8]}")
 
     #Se ordenan las filas en funcion de su columna 16
-    ordenar_float(new_dato, columna=17, inicio=1, fin = filas - 1)
+    f_aux.ordenar_float(new_dato, columna=17, inicio=1, fin = filas - 1)
 
     #Se imprimen resultados
     print(f"El punto que esta mas al este es: {new_dato[1][0]}"
@@ -234,14 +190,14 @@ def ubicaciones_fisicas(datos_arr, filas):
     print("Existen ubicaciones fisicas repetidas?")
 
     #Se ordenan las filas en funcion de su latitud
-    ordenar_float(new_datos, columna=col_latitud, inicio=1, fin = len(new_datos) - 1)
+    f_aux.ordenar_float(new_datos, columna=col_latitud, inicio=1, fin = len(new_datos) - 1)
 
     #Los datos repetidos se inician en 1
     datos_rep = 1
     #Se recorre new_datos
     for it in range (1, filas - 1):
-        #Si la longitud y altitud de la columna actual es igual a las de la columna siguiente, 
-        #aumentar la cantidad de numeros repetidos  
+        #Si la longitud y altitud de la columna actual es igual a las de la columna siguiente,
+        #aumentar la cantidad de numeros repetidos
         if (new_datos[it][col_latitud] == new_datos[it + 1][col_latitud]
             and new_datos[it][col_longitud] == new_datos[it + 1][col_longitud]):
             datos_rep += 1
@@ -261,13 +217,13 @@ def puntos_multi_esn(datos_arr, filas):
     #Variables importantes
     col_idpunto = 2
     col_esn = 1
-    mismo_punto = False
+    # mismo_punto = False
 
     print("Existen identificadores de puntos con mas de un ESN(Numero de serie electronico)?")
     new_datos = datos_arr.copy()
 
     #Se ordena new_datos en funcion de sus id_puntos
-    ordenar(new_datos,columna=col_idpunto, inicio=1, fin=len(new_datos) - 1)
+    f_aux.ordenar(new_datos,columna=col_idpunto, inicio=1, fin=len(new_datos) - 1)
 
     #Se recorre new_datos
     for iterator in range(1, filas - 1):
@@ -287,22 +243,3 @@ def puntos_multi_esn(datos_arr, filas):
         else:
             mismo_punto = False
     print("----------------------------------------------------")
-
-
-
-
-#Funcion burbujazo
-def ordenar(datos_arr, columna = 0, inicio = 0, fin = 0):
-    """Ordena un conjunto de datos 2d"""
-    for _ in range (inicio, fin):
-        for valor in range (inicio, fin):
-            if datos_arr[valor][columna] < datos_arr[valor + 1][columna]:
-                datos_arr[valor], datos_arr[valor+1] = datos_arr[valor+1], datos_arr[valor]
-
-#FUncion burbujazo float
-def ordenar_float(datos_arr, columna = 0, inicio = 0, fin = 0):
-    """Ordena un conjunto de datos 2d"""
-    for _ in range (inicio, fin):
-        for valor in range (inicio, fin):
-            if float (datos_arr[valor][columna]) < float(datos_arr[valor + 1][columna]):
-                datos_arr[valor], datos_arr[valor+1] = datos_arr[valor+1], datos_arr[valor]
