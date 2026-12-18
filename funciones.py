@@ -6,7 +6,7 @@ def paigs(datos_arr, filas):
     """Funcion ImrimeDatos"""
     new_datos = datos_arr.copy()
     #Imprime los encabezados del .csv
-    print(f"LA TABLA CONTIENE {len(new_datos[0])} DATOS:\n")
+    print(f"LA TABLA CONTIENE {len(new_datos[0])} COLUMNAS:\n")
     for iterator in (new_datos[0]):
         print(f"{iterator}", end = ', ')
 
@@ -48,23 +48,38 @@ def analisis_columnas(datos_arr):
         #Imprime: el dato, sus repeticiones y su porcentaje
         f_aux.ordenar(aux[1],columna=1, fin = aux[0] - 1)
         print()
+
         for iterator in aux[1]:
             if iterator[1] != 1 :
                 if iterator[1] != 2:
                     print(f"{iterator[0]} -> {iterator[1]} -> "
                         f"{round(((iterator[1])*(100))/aux[2], 2)}%")
+
+
         #Valores que solo aparecen una/dos veces
-        print(f"\nDatos  que  aparecen dos veces {round((2 * 100)/aux[2], 2)}%:", end = ' ')
+        aparecen_dos = 0
         for iterator in aux[1]:
             if iterator[1] == 2:
-                print(f"{iterator[0]}", end = ', ')
-        print()
+                aparecen_dos += 1
 
-        print(f"Datos  que solo aparecen una vez {round(100/aux[2], 2)}%:", end = ' ')
+        if aparecen_dos > 0:
+            print(f"\nDatos  que  aparecen dos veces {round((2 * 100)/aux[2], 2)}%:", end = ' ')
+            for iterator in aux[1]:
+                if iterator[1] == 2:
+                    print(f"{iterator[0]}", end = ', ')
+            print()
+
+        aparecen_una = 0
         for iterator in aux[1]:
             if iterator[1] == 1:
-                print(f"{iterator[0]}", end = ', ')
-        print()
+                aparecen_una += 1
+
+        if aparecen_una > 0:
+            print(f"\nDatos  que  aparecen una veces {round((1 * 100)/aux[2], 2)}%:", end = ' ')
+            for iterator in aux[1]:
+                if iterator[1] == 1:
+                    print(f"{iterator[0]}", end = ', ')
+            print()
 
         i_columna += 1
     print("----------------------------------------------------")
@@ -80,7 +95,7 @@ def max_min(datos_arr, filas):
 
     f_aux.ordenar(aux[1], columna = 1, inicio = 0, fin = len(aux[1]) - 1)
 
-    print("MUNICIPIOS CON MAS PAIGS\n")
+    print("¿ QUE MUNICIPIOS TIENEN MAS PAIGS?\n")
     for iterator in aux[1]:
         if iterator[1] != 1 :
             if iterator[1] != 2:
@@ -156,6 +171,7 @@ def geo_y_concentracion(datos_arr, filas):
     """Responde preguntas sobre geograafia y la concentracion territorial"""
     new_dato = datos_arr.copy()
 
+    print("¿Que puntos se encuentran mas cerca del norte/sur/este/oeste?")
     #Se ordenan las filas en funcion de su columna 16
     f_aux.ordenar_float(new_dato, columna=16, inicio=1, fin = filas - 1)
 
@@ -187,7 +203,7 @@ def ubicaciones_fisicas(datos_arr, filas):
     col_longitud = 17
     new_datos = datos_arr.copy()
 
-    print("Existen ubicaciones fisicas repetidas?")
+    print("¿Existen ubicaciones fisicas repetidas?")
 
     #Se ordenan las filas en funcion de su latitud
     f_aux.ordenar_float(new_datos, columna=col_latitud, inicio=1, fin = len(new_datos) - 1)
@@ -219,7 +235,7 @@ def puntos_multi_esn(datos_arr, filas):
     col_esn = 1
     # mismo_punto = False
 
-    print("Existen identificadores de puntos con mas de un ESN(Numero de serie electronico)?")
+    print("¿Existen identificadores de puntos con mas de un ESN(Numero de serie electronico)?")
     new_datos = datos_arr.copy()
 
     #Se ordena new_datos en funcion de sus id_puntos
@@ -242,4 +258,47 @@ def puntos_multi_esn(datos_arr, filas):
         #mismo_punto se convierte a False
         else:
             mismo_punto = False
+    print("----------------------------------------------------")
+
+def dominancia_x_tipo(datos_arr):
+    """Que tipo de señales dominan en que estados"""
+    #Variables importantes
+    new_datos = datos_arr.copy()
+    aux = f_aux.datos_nuevos(new_datos=new_datos, i_columna=6)
+    tipos = []
+
+    print("¿Que tipo de señales de internet dominan que estados?")
+
+    #Se almacenan los tipo de señal
+    for iterator in aux[1]:
+        tipos.append(iterator[0])
+
+    for iterator in tipos:
+        aux = f_aux.datos_nuevos_condicion(new_datos=new_datos, i_columna=8,
+                                     col_condicion=6,condicion=iterator)
+        f_aux.ordenar(aux, columna=1,fin=len(aux) - 1)
+        print(f"El tipo de internet {iterator} domina mas en el estado: {aux[0][0]}"
+              f" con {aux[0][1]} PAIGs")
+        print("----------------------------------------------------")
+
+def no_operando(datos_arr):
+    """Que entidad, region o tipo de inmueble presentan mas puntos no operando"""
+    print("¿Que entidad, region o tipo de inmueble presentan mas puntos no operando?")
+    print()
+    #Variables importantes
+    new_datos = datos_arr.copy()
+    col_region = 7
+    col_entidad = 8
+    col_tipo_inm = 12
+    col_status = 3
+    col_estudiadas = (col_region, col_entidad, col_tipo_inm)
+
+    for iterator in col_estudiadas:
+        aux = f_aux.datos_nuevos_condicion(new_datos=new_datos, i_columna=iterator,
+                                 col_condicion= col_status, condicion= "No Operando")
+        f_aux.ordenar(datos_arr=aux, columna=1,fin = len(aux) - 1)
+        print(f"El/La {new_datos[0][iterator]} con mas puntos en estado 'NO OPERANDO' son: ")
+        for iterator2 in aux:
+            print(f"{iterator2[0]} reporto {iterator2[1]} puntos")
+        print()
     print("----------------------------------------------------")
