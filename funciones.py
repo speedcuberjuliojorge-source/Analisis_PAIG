@@ -279,7 +279,7 @@ def dominancia_x_tipo(datos_arr):
         f_aux.ordenar(aux, columna=1,fin=len(aux) - 1)
         print(f"El tipo de internet {iterator} domina mas en el estado: {aux[0][0]}"
               f" con {aux[0][1]} PAIGs")
-        print("----------------------------------------------------")
+    print("----------------------------------------------------")
 
 def no_operando(datos_arr):
     """Que entidad, region o tipo de inmueble presentan mas puntos no operando"""
@@ -320,4 +320,19 @@ def provedor_eficiencia(datos_arr):
                                                      condicion=iterator[0])
         print(f"El provedor {iterator[0]} tiene {iterator[1]} PAIGs funcionando correctamente\t"
               f"{round((iterator[1] * 100) / pts_proovedor[0][1], 2)}%")
+    print("----------------------------------------------------")
+
+def reparticion_inactivos(datos_arr):
+    """En donde hay mas puntos inactivos"""
+    #Variables importantes
+    col_status = 3
+    col_entidad = 8
+    new_datos = datos_arr.copy()
+    print("¿En donde hay mas puntos inactivos?")
+    aux = f_aux.datos_nuevos_condicion(new_datos=new_datos, i_columna=col_entidad,
+                                 col_condicion=col_status, condicion="No Operando")
+    f_aux.ordenar_float(datos_arr=aux, columna=1, fin = len(aux) - 1)
+
+    for iterator in aux:
+        print(f"En {iterator[0]} hay {iterator[1]} puntos inactivos")
     print("----------------------------------------------------")
