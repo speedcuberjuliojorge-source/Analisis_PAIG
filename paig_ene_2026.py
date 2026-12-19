@@ -30,4 +30,5 @@ with open("/home/julio_cubes/Documentos/investigacionAnalisisDatos/paigEne2026/P
 # fun.ubicaciones_fisicas(datos, filas)
 # fun.puntos_multi_esn(datos, filas)
 # fun.dominancia_x_tipo(datos)
-fun.no_operando(datos)
+# fun.no_operando(datos)
+fun.provedor_eficiencia(datos)

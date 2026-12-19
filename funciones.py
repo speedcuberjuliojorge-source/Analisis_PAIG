@@ -302,3 +302,22 @@ def no_operando(datos_arr):
             print(f"{iterator2[0]} reporto {iterator2[1]} puntos")
         print()
     print("----------------------------------------------------")
+
+def provedor_eficiencia(datos_arr):
+    """Que porcentaje de PAIGs por probvedor operan correctamente"""
+    #Variables importantes
+    new_datos = datos_arr.copy()
+    col_proveedor = 5
+    col_status = 3
+
+    print("¿Que diferencia de operatividad tienen los proovedores?")
+    aux  = f_aux.datos_nuevos_condicion(new_datos=new_datos, i_columna=col_proveedor,
+                                 col_condicion=col_status, condicion="Operando")
+    for iterator in aux:
+        pts_proovedor = f_aux.datos_nuevos_condicion(new_datos=new_datos,
+                                                     i_columna=col_proveedor,
+                                                     col_condicion=col_proveedor,
+                                                     condicion=iterator[0])
+        print(f"El provedor {iterator[0]} tiene {iterator[1]} PAIGs funcionando correctamente\t"
+              f"{round((iterator[1] * 100) / pts_proovedor[0][1], 2)}%")
+    print("----------------------------------------------------")
